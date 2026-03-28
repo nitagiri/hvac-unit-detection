@@ -1,0 +1,6 @@
+names:
+  0: hvac
+nc: 1
+path: /Users/deepikanne/hvac-project
+train: cropped
+val: cropped
