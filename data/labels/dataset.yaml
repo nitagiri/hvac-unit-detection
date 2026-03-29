@@ -3,4 +3,4 @@ train: images/train
 val: images/train
 
 names:
-  0: building_roof
+  0: building_roof 

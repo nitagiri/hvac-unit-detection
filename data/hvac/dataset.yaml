@@ -1,0 +1,6 @@
+path: data/hvac
+train: images/train
+val: images/train
+
+names:
+  0: hvac_unit

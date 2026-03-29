@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HVAC Detector</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+        img {
+            margin-top: 20px;
+            max-width: 640px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <h1>HVAC Unit Detector</h1>
+
+    <form method="POST">
+        <input type="text" name="latitude" placeholder="Latitude" required>
+        <input type="text" name="longitude" placeholder="Longitude" required>
+        <button type="submit">Detect HVAC</button>
+    </form>
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    {% if hvac_count is not none %}
+        <h2>Detected HVAC Units: {{ hvac_count }}</h2>
+    {% endif %}
+
+    {% if result_image %}
+        <img src="{{ result_image }}" alt="Detection Result">
+    {% endif %}
+</body>
+</html>
