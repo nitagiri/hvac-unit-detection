@@ -3,4 +3,4 @@ train: images/train
 val: images/train
 
 names:
-  0: hvac_unit
+  0: building_roof
