@@ -209,3 +209,24 @@ __marimo__/
 # Generated HVAC detection images
 app/static/uploads/
 app/static/results/
+
+# New HVAC training datasets
+datasets/raw/
+datasets/processed/
+
+# Training artifacts
+experiments/
+models/baseline/
+models/improved/
+
+# New HVAC training data and artifacts
+datasets/raw/
+datasets/processed/
+models/baseline/
+models/improved/
+experiments/
+.dataset-venv/
+datasets/*.zip
+
+# Local application backups
+backups/

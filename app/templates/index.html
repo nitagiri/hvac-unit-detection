@@ -147,7 +147,7 @@
 
                     <div class="info-row">
                         <span>Model</span>
-                        <strong>YOLOv8n</strong>
+                        <strong>YOLOv8s</strong>
                     </div>
 
                     <div class="info-row">
@@ -156,8 +156,18 @@
                     </div>
 
                     <div class="info-row">
-                        <span>Image size</span>
+                        <span>Satellite image</span>
                         <strong>640 × 640</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Model resolution</span>
+                        <strong>768 × 768</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Confidence</span>
+                        <strong>0.15</strong>
                     </div>
 
                     <div class="info-row">
@@ -279,6 +289,22 @@
         </div>
     </section>
 
+    
+    <section class="content-section">
+        <div class="information">
+            <h4>Detection limitations</h4>
+            <p>
+                HVAC counts are AI-generated estimates based
+                on satellite imagery. Results may vary with
+                image quality, equipment size, rooftop
+                conditions, and geographic location.
+                Predictions may include missed detections
+                or false positives and should be manually
+                verified before professional use.
+            </p>
+        </div>
+    </section>
+
     <section id="performance" class="content-section">
 
         <div class="eyebrow">02 / MODEL PERFORMANCE</div>
@@ -286,44 +312,44 @@
         <h2>Detection performance</h2>
 
         <p class="section-description">
-            Final epoch validation results from the
-            group's YOLOv8n training experiment.
+            Final evaluation of the retrained YOLOv8s model
+            on 22 held-out test images.
         </p>
 
         <div class="metrics-grid">
 
             <div class="metric-card">
                 <span>Precision</span>
-                <strong>47.99%</strong>
+                <strong>72.90%</strong>
                 <div class="metric-track">
-                    <div style="width:47.99%"></div>
+                    <div style="width:72.90%"></div>
                 </div>
                 <p>Correctness of predicted detections</p>
             </div>
 
             <div class="metric-card">
                 <span>Recall</span>
-                <strong>56.83%</strong>
+                <strong>54.73%</strong>
                 <div class="metric-track">
-                    <div style="width:56.83%"></div>
+                    <div style="width:54.73%"></div>
                 </div>
                 <p>Proportion of labeled units detected</p>
             </div>
 
             <div class="metric-card">
                 <span>mAP@50</span>
-                <strong>44.28%</strong>
+                <strong>66.98%</strong>
                 <div class="metric-track">
-                    <div style="width:44.28%"></div>
+                    <div style="width:66.98%"></div>
                 </div>
                 <p>Average precision at 0.50 IoU</p>
             </div>
 
             <div class="metric-card">
                 <span>mAP@50–95</span>
-                <strong>12.24%</strong>
+                <strong>30.32%</strong>
                 <div class="metric-track">
-                    <div style="width:12.24%"></div>
+                    <div style="width:30.32%"></div>
                 </div>
                 <p>Average precision across IoU thresholds</p>
             </div>
@@ -333,17 +359,17 @@
         <div class="model-details">
 
             <div>
-                <strong>10</strong>
-                <span>Training epochs</span>
+                <strong>143</strong>
+                <span>Dataset images</span>
             </div>
 
             <div>
-                <strong>3.01M</strong>
+                <strong>11.14M</strong>
                 <span>Model parameters</span>
             </div>
 
             <div>
-                <strong>130</strong>
+                <strong>129</strong>
                 <span>Model layers</span>
             </div>
 
@@ -361,7 +387,65 @@
             This application is a research prototype.
         </p>
 
-    </section>
+    
+        <div class="model-details">
+
+            <div>
+                <strong>0.507s</strong>
+                <span>Average CPU inference</span>
+            </div>
+
+            <div>
+                <strong>21.51 MB</strong>
+                <span>Model size</span>
+            </div>
+
+            <div>
+                <strong>2.64</strong>
+                <span>Counting MAE</span>
+            </div>
+
+            <div>
+                <strong>62.52%</strong>
+                <span>F1 score</span>
+            </div>
+
+        </div>
+
+        <div class="model-details">
+
+            <div>
+                <strong>22</strong>
+                <span>Test images</span>
+            </div>
+
+            <div>
+                <strong>13.64%</strong>
+                <span>Exact count accuracy</span>
+            </div>
+
+            <div>
+                <strong>45.45%</strong>
+                <span>Within-one accuracy</span>
+            </div>
+
+            <div>
+                <strong>768</strong>
+                <span>Dataset annotations</span>
+            </div>
+
+        </div>
+
+        <p class="section-description">
+            Detection metrics are based on 22 held-out test
+            images. Counting metrics were measured at a
+            confidence threshold of 0.40. The live application
+            uses a provisional threshold of 0.15.
+            CPU inference was benchmarked in Google Colab
+            and excludes satellite imagery retrieval time.
+        </p>
+
+</section>
 
     <section id="about" class="content-section">
 

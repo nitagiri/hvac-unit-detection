@@ -15,7 +15,7 @@ load_dotenv(BASE_DIR / ".env")
 app = Flask(__name__)
 
 MAPBOX_TOKEN = os.getenv("MAPBOX_TOKEN")
-MODEL_PATH = BASE_DIR / "runs/detect/train/weights/best.pt"
+MODEL_PATH = BASE_DIR / "models/improved/hvac_yolov8s_768_best.pt"
 
 UPLOAD_DIR = BASE_DIR / "app/static/uploads"
 RESULT_DIR = BASE_DIR / "app/static/results"
@@ -106,7 +106,9 @@ def index():
                 try:
                     results = model.predict(
                         source=str(input_path),
-                        conf=0.1,
+                        conf=0.15,
+            imgsz=768,
+            iou=0.70,
                         device="cpu",
                         save=False,
                         verbose=False
