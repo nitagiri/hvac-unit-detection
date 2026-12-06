@@ -1,42 +1,502 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>HVAC Detector</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 40px;
-        }
-        input, button {
-            padding: 10px;
-            margin: 5px;
-        }
-        img {
-            margin-top: 20px;
-            max-width: 640px;
-            border: 1px solid #ccc;
-        }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="AI-powered rooftop HVAC detection using satellite imagery and YOLOv8.">
+
+    <title>HVAC Vision | Geospatial Intelligence</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='js/main.js') }}">
+    </script>
 </head>
+
 <body>
-    <h1>HVAC Unit Detector</h1>
 
-    <form method="POST">
-        <input type="text" name="latitude" placeholder="Latitude" required>
-        <input type="text" name="longitude" placeholder="Longitude" required>
-        <button type="submit">Detect HVAC</button>
-    </form>
+<header class="navbar">
+    <div class="nav-container">
+        <a href="/" class="brand">
+            <span class="brand-icon">◈</span>
+            HVAC<span>Vision</span>
+        </a>
 
-    {% if error %}
-        <p style="color:red;">{{ error }}</p>
-    {% endif %}
+        <nav>
+            <a href="#detector">Detector</a>
+            <a href="#performance">Performance</a>
+            <a href="#about">About</a>
+            <a href="https://github.com/nitagiri/hvac-unit-detection"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="github-link">
+                GitHub ↗
+            </a>
+        </nav>
+    </div>
+</header>
 
-    {% if hvac_count is not none %}
-        <h2>Detected HVAC Units: {{ hvac_count }}</h2>
-    {% endif %}
+<main class="container">
 
-    {% if result_image %}
-        <img src="{{ result_image }}" alt="Detection Result">
-    {% endif %}
+    <section class="hero">
+        <div class="eyebrow">
+            GEOSPATIAL INTELLIGENCE / COMPUTER VISION
+        </div>
+
+        <h1>See rooftops<br>
+            <span>differently.</span>
+        </h1>
+
+        <p>
+            Identify and count rooftop HVAC equipment
+            using satellite imagery, geographic coordinates,
+            and deep learning.
+        </p>
+
+        <div class="technology-tags">
+            <span>YOLOv8</span>
+            <span>Mapbox Satellite</span>
+            <span>Computer Vision</span>
+            <span>Python & Flask</span>
+        </div>
+    </section>
+
+    <section id="detector" class="detector-section">
+
+        <div class="section-heading">
+            <div>
+                <div class="eyebrow">01 / DETECTION</div>
+                <h2>Location analysis</h2>
+            </div>
+
+            <span class="system-status">
+                <span class="status-dot"></span>
+                Detection engine
+            </span>
+        </div>
+
+        <div class="dashboard">
+
+            <div class="panel input-panel">
+
+                <h3>Building coordinates</h3>
+
+                <p class="muted">
+                    Enter the geographic coordinates of
+                    the building you want to analyze.
+                </p>
+
+                <form method="POST" id="detection-form">
+
+                    <label for="latitude">Latitude</label>
+
+                    <input type="number"
+                           id="latitude"
+                           name="latitude"
+                           step="any"
+                           min="-85.0511"
+                           max="85.0511"
+                           placeholder="e.g. 45.5600"
+                           value="{{ request.form.get('latitude', '') }}"
+                           required>
+
+                    <label for="longitude">Longitude</label>
+
+                    <input type="number"
+                           id="longitude"
+                           name="longitude"
+                           step="any"
+                           min="-180"
+                           max="180"
+                           placeholder="e.g. -94.1600"
+                           value="{{ request.form.get('longitude', '') }}"
+                           required>
+
+                    <button type="submit"
+                            id="detect-button"
+                            class="primary-button">
+                        <span id="button-text">
+                            Analyze Location →
+                        </span>
+                    </button>
+
+                </form>
+
+                <div class="information">
+                    <h4>How to find coordinates</h4>
+                    <p>
+                        Open Google Maps, right-click
+                        a building rooftop, and copy its
+                        latitude and longitude.
+                    </p>
+
+                    <a href="https://maps.google.com"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Open Google Maps ↗
+                    </a>
+                </div>
+
+                <div class="engine-info">
+                    <div class="eyebrow">DETECTION ENGINE</div>
+
+                    <div class="info-row">
+                        <span>Model</span>
+                        <strong>YOLOv8n</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Imagery</span>
+                        <strong>Mapbox Satellite</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Image size</span>
+                        <strong>640 × 640</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Inference</span>
+                        <strong>CPU</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="panel results-panel">
+
+                <div class="result-heading">
+                    <h3>Analysis results</h3>
+
+                    {% if result_image %}
+                        <span class="complete-label">
+                            Analysis complete
+                        </span>
+                    {% endif %}
+                </div>
+
+                {% if error %}
+                    <div class="error-message" role="alert">
+                        <strong>Analysis unsuccessful</strong>
+                        <p>{{ error }}</p>
+                    </div>
+                {% endif %}
+
+                <div class="count-container">
+                    <span class="eyebrow">
+                        DETECTED HVAC UNITS
+                    </span>
+
+                    <div class="hvac-count">
+                        {% if hvac_count is not none %}
+                            {{ hvac_count }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </div>
+
+                    <p class="muted">
+                        Model-predicted equipment count
+                    </p>
+                </div>
+
+                {% if result_image %}
+
+                    <div class="image-container">
+                        <img src="{{ result_image }}"
+                             alt="Satellite image with predicted HVAC bounding boxes">
+                    </div>
+
+                    <div class="image-caption">
+                        <span>Annotated satellite imagery</span>
+                        <span>Mapbox / YOLOv8</span>
+                    </div>
+
+                    <a href="{{ result_image }}"
+                       download="hvac-detection-result.png"
+                       class="download-button">
+                        ↓ Download Detection Image
+                    </a>
+
+                    <p class="disclaimer">
+                        Detections are AI-generated estimates.
+                        The model may miss equipment or produce
+                        false positives. Results cover the
+                        satellite image, not an isolated rooftop.
+                    </p>
+
+                {% else %}
+
+                    <div class="empty-state">
+
+                        <svg viewBox="0 0 100 100"
+                             width="100"
+                             height="100"
+                             aria-hidden="true">
+
+                            <circle cx="50" cy="50" r="43"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    opacity=".2"/>
+
+                            <circle cx="50" cy="50" r="29"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    opacity=".4"/>
+
+                            <circle cx="50" cy="50" r="12"
+                                    fill="none"
+                                    stroke="currentColor"/>
+
+                            <path d="M50 2V98 M2 50H98"
+                                  stroke="currentColor"
+                                  opacity=".4"/>
+
+                            <circle cx="50" cy="50" r="4"
+                                    fill="currentColor"/>
+
+                        </svg>
+
+                        <h3>Awaiting location analysis</h3>
+
+                        <p>
+                            Enter coordinates and select
+                            Analyze Location to generate
+                            your detection results.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+    </section>
+
+    <section id="performance" class="content-section">
+
+        <div class="eyebrow">02 / MODEL PERFORMANCE</div>
+
+        <h2>Detection performance</h2>
+
+        <p class="section-description">
+            Final epoch validation results from the
+            group's YOLOv8n training experiment.
+        </p>
+
+        <div class="metrics-grid">
+
+            <div class="metric-card">
+                <span>Precision</span>
+                <strong>47.99%</strong>
+                <div class="metric-track">
+                    <div style="width:47.99%"></div>
+                </div>
+                <p>Correctness of predicted detections</p>
+            </div>
+
+            <div class="metric-card">
+                <span>Recall</span>
+                <strong>56.83%</strong>
+                <div class="metric-track">
+                    <div style="width:56.83%"></div>
+                </div>
+                <p>Proportion of labeled units detected</p>
+            </div>
+
+            <div class="metric-card">
+                <span>mAP@50</span>
+                <strong>44.28%</strong>
+                <div class="metric-track">
+                    <div style="width:44.28%"></div>
+                </div>
+                <p>Average precision at 0.50 IoU</p>
+            </div>
+
+            <div class="metric-card">
+                <span>mAP@50–95</span>
+                <strong>12.24%</strong>
+                <div class="metric-track">
+                    <div style="width:12.24%"></div>
+                </div>
+                <p>Average precision across IoU thresholds</p>
+            </div>
+
+        </div>
+
+        <div class="model-details">
+
+            <div>
+                <strong>10</strong>
+                <span>Training epochs</span>
+            </div>
+
+            <div>
+                <strong>3.01M</strong>
+                <span>Model parameters</span>
+            </div>
+
+            <div>
+                <strong>130</strong>
+                <span>Model layers</span>
+            </div>
+
+            <div>
+                <strong>1</strong>
+                <span>Detection class</span>
+            </div>
+
+        </div>
+
+        <p class="disclaimer">
+            These are final epoch validation metrics,
+            not independent test results or necessarily
+            the exact metrics of the deployed best checkpoint.
+            This application is a research prototype.
+        </p>
+
+    </section>
+
+    <section id="about" class="content-section">
+
+        <div class="eyebrow">03 / ABOUT THE PROJECT</div>
+
+        <h2>Geospatial AI meets computer vision.</h2>
+
+        <p class="section-description">
+            HVAC Vision is a collaborative computer vision
+            project designed to explore automated detection
+            of rooftop HVAC equipment from satellite imagery.
+        </p>
+
+        <div class="workflow-grid">
+
+            <div class="workflow-card">
+                <span class="step-number">01</span>
+                <h3>Locate</h3>
+                <p>
+                    Geographic coordinates identify
+                    the area to be analyzed.
+                </p>
+            </div>
+
+            <div class="workflow-card">
+                <span class="step-number">02</span>
+                <h3>Retrieve</h3>
+                <p>
+                    Mapbox provides satellite imagery
+                    of the selected location.
+                </p>
+            </div>
+
+            <div class="workflow-card">
+                <span class="step-number">03</span>
+                <h3>Detect</h3>
+                <p>
+                    A trained YOLOv8 model identifies
+                    potential HVAC equipment.
+                </p>
+            </div>
+
+            <div class="workflow-card">
+                <span class="step-number">04</span>
+                <h3>Visualize</h3>
+                <p>
+                    Bounding boxes and equipment counts
+                    are presented through the web interface.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="about-panel">
+            <h3>Project applications</h3>
+
+            <p>
+                Potential applications include building
+                inventory analysis, facility management,
+                infrastructure mapping, and geospatial
+                research.
+            </p>
+
+            <p>
+                Built as a collaborative project using
+                Python, Flask, Ultralytics YOLOv8,
+                Mapbox, HTML, CSS, and JavaScript.
+            </p>
+
+            <a href="https://github.com/nitagiri/hvac-unit-detection"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="secondary-button">
+                View Source Code ↗
+            </a>
+
+            <a href="https://github.com/Praptika123/hvac-unit-detection"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="original-link">
+                Original group repository ↗
+            </a>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-container">
+        <div>
+            <strong>◈ HVAC Vision</strong>
+            <p>Geospatial Intelligence & Computer Vision</p>
+        </div>
+
+        <div class="footer-right">
+            <p>Collaborative AI Research Project</p>
+            <p>Satellite imagery provided by Mapbox</p>
+        </div>
+    </div>
+</footer>
+
+<div id="loading-overlay"
+     class="loading-overlay"
+     role="status"
+     aria-live="polite"
+     hidden>
+
+    <div class="loading-card">
+
+        <div class="radar">
+            <div class="radar-ring ring-one"></div>
+            <div class="radar-ring ring-two"></div>
+            <div class="radar-ring ring-three"></div>
+            <div class="radar-sweep"></div>
+            <div class="radar-center"></div>
+        </div>
+
+        <h2>Analyzing location</h2>
+
+        <p id="loading-message">
+            Retrieving satellite imagery...
+        </p>
+
+        <div class="loading-track">
+            <div></div>
+        </div>
+
+        <span class="muted">
+            Please wait while the detection request completes.
+        </span>
+
+    </div>
+
+</div>
+
 </body>
 </html>
